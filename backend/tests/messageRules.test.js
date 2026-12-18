@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {allowed}=require('../utils/messageRules');
+test('customer and vendor may contact each other and admin',()=>{for(const a of ['customer','vendor']){assert.equal(allowed(a,'admin'),true);assert.equal(allowed('admin',a),true);}assert.equal(allowed('customer','vendor'),true);assert.equal(allowed('vendor','customer'),true);});
+test('unrelated same-role customers/vendors and invalid roles are rejected',()=>{for(const role of ['customer','vendor'])assert.equal(allowed(role,role),false);assert.equal(allowed('unknown','admin'),false);assert.equal(allowed('admin','admin'),true);});

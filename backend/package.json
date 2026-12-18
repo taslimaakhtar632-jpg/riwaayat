@@ -1,0 +1,32 @@
+{
+  "name": "riwaayat-backend",
+  "version": "1.0.0",
+  "description": "Riwaayat — International e-commerce platform backend (Node.js + Express + MySQL + JWT + PayPal)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:init": "node scripts/initDb.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seedDb.js",
+    "test": "node --test",
+    "portal:repair": "node scripts/repairPortal.js"
+  },
+  "dependencies": {
+    "@paypal/checkout-server-sdk": "^1.0.3",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.11.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
